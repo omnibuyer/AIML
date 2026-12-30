@@ -22,16 +22,18 @@ Goal: empty but buildable solution + frontend, committed.
 ## Phase 1 — Domain & persistence
 Goal: entities, repository contracts, EF Core wired to Postgres, first migration applied.
 
-- [ ] **Core:** entities — `Ticket`, `Reply`/`Draft`; enums `Category`,
+- [x] **Core:** entities — `Ticket`, `Reply`/`Draft`; enums `Category`,
       `TicketState` (NeedsReview → Sent). _(also `UserRole`; the user
       itself is `ApplicationUser` in Infrastructure, added in Phase 3)_
-- [ ] **Core:** repository interface — `ITicketRepository`.
-- [ ] **Infrastructure:** `AppDbContext` + entity configurations.
-- [ ] **Infrastructure:** Npgsql provider + connection string via configuration.
+- [x] **Core:** repository interface — `ITicketRepository`.
+- [x] **Infrastructure:** `AppDbContext` + entity configurations.
+- [x] **Infrastructure:** Npgsql provider + connection string via configuration.
       _(design-time factory reads `HELPDESK_DB` env var; app DI wiring is Phase 2)_
-- [ ] **Infrastructure:** repository implementations.
-- [ ] Create + apply initial EF Core migration; verify tables in Postgres.
-- [ ] Seed a couple of sample tickets for local dev. _(via `HasData` in the migration)_
+- [x] **Infrastructure:** repository implementations.
+- [x] Create + apply initial EF Core migration; verify tables in Postgres.
+- [x] Seed a couple of sample tickets for local dev. _(opt-in with
+      `HELPDESK_SEED=true`; kept out of the migrations so sample tickets never reach a real
+      deployment)_
 
 ## Phase 2 — API foundation
 Goal: ticket data is reachable over HTTP.

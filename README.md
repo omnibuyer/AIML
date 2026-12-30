@@ -100,11 +100,15 @@ bun dev
 ### Database
 
 ```bash
-# Set your connection string in user secrets
-dotnet user-secrets set "ConnectionStrings:Helpdesk" "Host=localhost;Port=5432;Database=helpdesk;Username=postgres;Password=YOUR_PASSWORD" --project src/Helpdesk.Api
+# Install the EF Core CLI pinned for this repo
+dotnet tool restore
 
-# Apply migrations
-dotnet ef database update --project src/Helpdesk.Infrastructure --startup-project src/Helpdesk.Api
+# Connection string used by the EF Core CLI
+export HELPDESK_DB="Host=localhost;Port=5432;Database=helpdesk_dev;Username=postgres;Password=YOUR_PASSWORD"
+
+# Create the database, apply migrations, and add sample tickets
+# (leave out HELPDESK_SEED for an empty database)
+HELPDESK_SEED=true dotnet ef database update --project src/Helpdesk.Infrastructure --startup-project src/Helpdesk.Api
 ```
 
 ---
@@ -119,7 +123,12 @@ dotnet ef database update --project src/Helpdesk.Infrastructure --startup-projec
 - CLAUDE.md project memory initialised
 - Git repository with branch protection on `main`
 
-**🔜 Next — Phase 1: Domain & Persistence**
+**✅ Phase 1 — Domain & Persistence**
+- Ticket and draft entities, with a ticket repository
+- EF Core + PostgreSQL with an initial migration
+- Optional sample tickets for local development
+
+**🔜 Next — Phase 2: API Foundation**
 
 ---
 
