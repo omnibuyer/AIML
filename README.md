@@ -1,4 +1,4 @@
-# Helpdesk — AI-Powered Support Ticket System
+# Helpdesk — AI-Driven Support Ticket System
 
 > Built live on YouTube using Claude Code · Full Stack .NET + React series
 
@@ -13,7 +13,7 @@ This is the companion repository for the YouTube series **"Full Stack .NET + Rea
 | Part 1 | The Problem & The Plan | ✅ Published |
 | Part 2 | Domain Entities, EF Core & PostgreSQL | 🔜 Coming soon |
 | Part 3 | REST API Foundation & Swagger | 🔜 Coming soon |
-| Part 4 | Authentication with Auth0 | 🔜 Coming soon |
+| Part 4 | Authentication with ASP.NET Core Identity & JWT | 🔜 Coming soon |
 | Part 5 | Gmail Ingestion & Ticket Creation | 🔜 Coming soon |
 | Part 6 | AI Classification, Summary & Reply Drafting | 🔜 Coming soon |
 | Part 7 | Agent Review Queue & Send Reply | 🔜 Coming soon |
@@ -23,7 +23,7 @@ This is the companion repository for the YouTube series **"Full Stack .NET + Rea
 
 ## 🧠 What We're Building
 
-A fully functional AI-powered helpdesk that:
+A fully functional AI-driven helpdesk that:
 
 - Ingests support emails from **Gmail** and creates tickets automatically
 - Uses **Claude AI** to classify, summarize, and draft replies
@@ -41,7 +41,7 @@ A fully functional AI-powered helpdesk that:
 | Backend | .NET 10 Web API (Controller-based) |
 | ORM | Entity Framework Core |
 | Database | PostgreSQL |
-| Authentication | Auth0 |
+| Authentication | ASP.NET Core Identity (email/password) + JWT bearer |
 | Email | Gmail API |
 | AI | Claude API (Anthropic) |
 | Architecture | Clean Architecture (Core / Infrastructure / Api) |
@@ -111,7 +111,9 @@ dotnet ef database update --project src/Helpdesk.Infrastructure --startup-projec
 
 ## 📦 Current Phase
 
-**✅ Phase 0 — Tooling & Solution Skeleton**
+**🔜 Phase 0 — Tooling & Solution Skeleton** (not started)
+
+Planned for this phase:
 - .NET 10 solution with 3 projects (Api, Core, Infrastructure)
 - React + TypeScript frontend via Bun
 - Health check endpoint (`GET /api/health`)
@@ -119,13 +121,13 @@ dotnet ef database update --project src/Helpdesk.Infrastructure --startup-projec
 - CLAUDE.md project memory initialised
 - Git repository with branch protection on `main`
 
-**🔜 Next — Phase 1: Domain & Persistence**
+**Next — Phase 1: Domain & Persistence**
 
 ---
 
 ## 🤝 How to Follow Along
 
-1. **Watch** the YouTube series here -> [https://youtube.com/playlist?list=PLf_tLWRz3DTOo4lC8UKmgXAEsx0KahHdr&si=Xa6OwflNg_gtlF0X]
+1. **Watch** the YouTube series here -> [https://youtube.com/playlist?list=TBD]
 2. **Star** this repo to follow progress
 3. **Clone** the repo and build alongside the videos
 4. Each phase ends in a git commit — checkout the tag to start from any phase
@@ -146,13 +148,6 @@ By the end of the series you'll have seen how to build a complete, deployable, p
 - AI pipelines with the Claude API
 - Gmail integration
 - Automated testing
-
----
-
-## 📬 Connect
-
-- **YouTube**: [https://youtube.com/@harshitdynamite?si=edQ2-fm-LbG0w9_d]
-- **GitHub**: [@harshitdynamite](https://github.com/harshitdynamite)
 
 ---
 

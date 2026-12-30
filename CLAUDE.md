@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Helpdesk is an AI-assisted support-ticket MVP. The core loop: ingest support emails from Gmail → AI classifies + summarizes each ticket → AI drafts a reply grounded in a hardcoded knowledge base → a human agent reviews/edits the draft in a queue and sends it back in the original email thread. **No reply is ever auto-sent** — a human approves every one. See `project-scope.md`, `tech-stack.md`, and `implementation-plan.md` for the full design and phased plan.
 
-Status: in active build. Phase 1 (domain entities + EF Core/Postgres persistence with migrations), Phase 2 (the `TicketsController` HTTP surface) and Phase 3 (auth — ASP.NET Core Identity with email/password + JWT bearer) are in place; the backend has `HealthController`, `AuthController` and `TicketsController`. Draft editing, sending, Gmail/AI integration and the frontend ticket UI are not built yet. Consult `implementation-plan.md` for the build order and which phase a task belongs to.
+Status: in active build. 
 
 ## Commands
 
