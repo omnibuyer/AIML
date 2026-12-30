@@ -37,6 +37,9 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsAiGenerated")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("OriginalAiBody")
+                        .HasColumnType("text");
+
                     b.Property<Guid>("TicketId")
                         .HasColumnType("uuid");
 
@@ -56,6 +59,9 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");
 
+                    b.Property<string>("AiError")
+                        .HasColumnType("text");
+
                     b.Property<string>("Body")
                         .IsRequired()
                         .HasColumnType("text");
@@ -64,6 +70,12 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("character varying(50)");
 
+                    b.Property<DateTimeOffset?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("ClosedByUserId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -71,6 +83,17 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("character varying(255)");
+
+                    b.Property<bool>("NoKbMatch")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset>("ReceivedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SendStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
 
                     b.Property<string>("SenderEmail")
                         .IsRequired()
@@ -81,6 +104,9 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
 
                     b.Property<DateTimeOffset?>("SentAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("SentByUserId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("State")
                         .IsRequired()
@@ -102,6 +128,10 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
                     b.Property<DateTimeOffset>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("MessageId")
@@ -109,7 +139,7 @@ namespace Helpdesk.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ThreadId");
 
-                    b.HasIndex("State", "CreatedAt");
+                    b.HasIndex("State", "ReceivedAt");
 
                     b.ToTable("tickets", (string)null);
                 });

@@ -111,6 +111,17 @@ export HELPDESK_DB="Host=localhost;Port=5432;Database=helpdesk_dev;Username=post
 HELPDESK_SEED=true dotnet ef database update --project src/Helpdesk.Infrastructure --startup-project src/Helpdesk.Api
 ```
 
+The API reads its own connection string. Put it in
+`src/Helpdesk.Api/appsettings.Development.local.json`, which is git-ignored:
+
+```json
+{
+  "ConnectionStrings": {
+    "Helpdesk": "Host=localhost;Port=5432;Database=helpdesk_dev;Username=postgres;Password=YOUR_PASSWORD"
+  }
+}
+```
+
 ---
 
 ## 📦 Current Phase
@@ -128,7 +139,12 @@ HELPDESK_SEED=true dotnet ef database update --project src/Helpdesk.Infrastructu
 - EF Core + PostgreSQL with an initial migration
 - Optional sample tickets for local development
 
-**🔜 Next — Phase 2: API Foundation**
+**✅ Phase 2 — API Foundation**
+- List, view, recategorize, and close tickets over HTTP
+- Edits based on an out-of-date version are rejected
+- Swagger UI in development (`http://localhost:5155/swagger`)
+
+**🔜 Next — Phase 3: Auth & Roles**
 
 ---
 

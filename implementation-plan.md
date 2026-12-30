@@ -38,22 +38,22 @@ Goal: entities, repository contracts, EF Core wired to Postgres, first migration
 ## Phase 2 — API foundation
 Goal: ticket data is reachable over HTTP.
 
-- [ ] **Core:** add `Closed` to `TicketState`, a "no KB match" flag, and a concurrency
+- [x] **Core:** add `Closed` to `TicketState`, a "no KB match" flag, and a concurrency
       token covering ticket and draft edits; add the EF Core migration.
-- [ ] **Core:** add the record-keeping and failure fields, in the same migration: email
+- [x] **Core:** add the record-keeping and failure fields, in the same migration: email
       received time, who sent/closed the ticket and when, the original AI draft (kept
       separate from the edited text), the last AI error, and a send status
       (not sent / sending / failed / unknown / sent). Failures are not new ticket states.
-- [ ] DI/composition root in `Program.cs` (DbContext, repositories).
-- [ ] DTOs + mapping (entities never cross the API boundary).
-- [ ] `TicketsController`: list (filter by state/category, sort), get by id (including
+- [x] DI/composition root in `Program.cs` (DbContext, repositories).
+- [x] DTOs + mapping (entities never cross the API boundary).
+- [x] `TicketsController`: list (filter by state/category, sort), get by id (including
       related tickets with the same thread ID, and whether another one is still open).
-- [ ] Ticket actions: correct the category; close without replying (NeedsReview → Closed).
+- [x] Ticket actions: correct the category; close without replying (NeedsReview → Closed).
       Reject stale updates with 409 Conflict. Record when a ticket was closed, and by whom
       once auth lands in Phase 3.
 - [x] Health-check endpoint, built in Phase 0. _(CORS not needed: the Bun server proxies `/api/*`, so the
       browser stays on one origin. Revisit if the two halves are hosted separately.)_
-- [ ] OpenAPI/Swagger for manual testing. Verify list/detail return seeded data.
+- [x] OpenAPI/Swagger for manual testing. Verify list/detail return seeded data.
 
 ## Phase 3 — Auth & roles
 Goal: admin can log in; admin can create agent logins; endpoints gated by role.

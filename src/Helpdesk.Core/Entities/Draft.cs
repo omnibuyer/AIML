@@ -8,6 +8,9 @@ public class Draft
 
     public required string Body { get; set; }
 
+    /// <summary>The AI's draft before any agent edits. Null when an agent wrote the reply by hand.</summary>
+    public string? OriginalAiBody { get; set; }
+
     /// <summary>False when an agent wrote the reply by hand.</summary>
     public bool IsAiGenerated { get; set; }
 

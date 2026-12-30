@@ -18,10 +18,12 @@ public class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.Property(t => t.MessageId).HasMaxLength(255);
         builder.Property(t => t.Category).HasConversion<string>().HasMaxLength(50);
         builder.Property(t => t.State).HasConversion<string>().HasMaxLength(50);
+        builder.Property(t => t.SendStatus).HasConversion<string>().HasMaxLength(50);
+        builder.Property(t => t.Version).IsConcurrencyToken();
 
         builder.HasIndex(t => t.MessageId).IsUnique();
         builder.HasIndex(t => t.ThreadId);
-        builder.HasIndex(t => new { t.State, t.CreatedAt });
+        builder.HasIndex(t => new { t.State, t.ReceivedAt });
 
         builder.HasOne(t => t.Draft)
             .WithOne()

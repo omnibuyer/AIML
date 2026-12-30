@@ -24,11 +24,27 @@ public class Ticket
     /// <summary>Null until the ticket has been summarized.</summary>
     public string? Summary { get; set; }
 
+    /// <summary>True when no knowledge base article matched, so the draft is only a holding reply.</summary>
+    public bool NoKbMatch { get; set; }
+
+    /// <summary>The last AI processing error, or null if it succeeded or has not run.</summary>
+    public string? AiError { get; set; }
+
     public TicketState State { get; set; } = TicketState.NeedsReview;
+    public SendStatus SendStatus { get; set; } = SendStatus.NotSent;
+
+    /// <summary>Increases on every save that changes the ticket or its draft. Set by the DbContext.</summary>
+    public int Version { get; set; }
+
+    /// <summary>When the email reached the mailbox, which can be earlier than ingestion.</summary>
+    public required DateTimeOffset ReceivedAt { get; set; }
 
     public DateTimeOffset CreatedAt { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public DateTimeOffset? SentAt { get; set; }
+    public Guid? SentByUserId { get; set; }
+    public DateTimeOffset? ClosedAt { get; set; }
+    public Guid? ClosedByUserId { get; set; }
 
     public Draft? Draft { get; set; }
 }
