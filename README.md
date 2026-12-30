@@ -75,7 +75,7 @@ Helpdesk.Api ──→ Helpdesk.Core ←── Helpdesk.Infrastructure
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) (pinned in `global.json`)
 - [Bun](https://bun.sh)
 - [PostgreSQL 18](https://www.postgresql.org/download/)
 - [Claude Code](https://claude.ai/code)
@@ -111,9 +111,7 @@ dotnet ef database update --project src/Helpdesk.Infrastructure --startup-projec
 
 ## 📦 Current Phase
 
-**🔜 Phase 0 — Tooling & Solution Skeleton** (not started)
-
-Planned for this phase:
+**✅ Phase 0 — Tooling & Solution Skeleton**
 - .NET 10 solution with 3 projects (Api, Core, Infrastructure)
 - React + TypeScript frontend via Bun
 - Health check endpoint (`GET /api/health`)
@@ -121,7 +119,7 @@ Planned for this phase:
 - CLAUDE.md project memory initialised
 - Git repository with branch protection on `main`
 
-**Next — Phase 1: Domain & Persistence**
+**🔜 Next — Phase 1: Domain & Persistence**
 
 ---
 

@@ -11,13 +11,13 @@ Legend: `[ ]` todo. Phases are roughly sequential; ⚠️ marks a blocked-on-a-d
 ## Phase 0 — Tooling & solution skeleton
 Goal: empty but buildable solution + frontend, committed.
 
-- [ ] Verify toolchain installed: .NET 10 SDK, Bun, PostgreSQL (or Docker for Postgres).
-- [ ] Create `Helpdesk.slnx` with `src/` projects: `Helpdesk.Api`, `Helpdesk.Core`,
+- [x] Verify toolchain installed: .NET 10 SDK, Bun, PostgreSQL (or Docker for Postgres).
+- [x] Create `Helpdesk.slnx` with `src/` projects: `Helpdesk.Api`, `Helpdesk.Core`,
       `Helpdesk.Infrastructure`.
-- [ ] Set project references: Api → Core, Api → Infrastructure, Infrastructure → Core.
-- [ ] Scaffold `frontend/` React + TypeScript app via Bun; confirm dev server runs.
-- [ ] Add `.gitignore` (bin/obj, node_modules, .env, appsettings.*.local).
-- [ ] Confirm `dotnet build` and `bun run dev` both succeed. Commit.
+- [x] Set project references: Api → Core, Api → Infrastructure, Infrastructure → Core.
+- [x] Scaffold `frontend/` React + TypeScript app via Bun; confirm dev server runs.
+- [x] Add `.gitignore` (bin/obj, node_modules, .env, appsettings.*.local).
+- [x] Confirm `dotnet build` and `bun run dev` both succeed. Commit.
 
 ## Phase 1 — Domain & persistence
 Goal: entities, repository contracts, EF Core wired to Postgres, first migration applied.
@@ -49,7 +49,7 @@ Goal: ticket data is reachable over HTTP.
 - [ ] Ticket actions: correct the category; close without replying (NeedsReview → Closed).
       Reject stale updates with 409 Conflict. Record when a ticket was closed, and by whom
       once auth lands in Phase 3.
-- [ ] Health-check endpoint. _(CORS not needed: the Bun server proxies `/api/*`, so the
+- [x] Health-check endpoint, built in Phase 0. _(CORS not needed: the Bun server proxies `/api/*`, so the
       browser stays on one origin. Revisit if the two halves are hosted separately.)_
 - [ ] OpenAPI/Swagger for manual testing. Verify list/detail return seeded data.
 
